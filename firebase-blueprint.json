@@ -1,0 +1,377 @@
+{
+  "entities": {
+    "Listing": {
+      "title": "Listing",
+      "description": "A garment or accessory listing offered on the Loom & Market clothing marketplace.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "description": "Garment title"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Maker or fashion house"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Outerwear", "Tops", "Trousers", "Knitwear", "Accessories"],
+          "description": "Apparel category"
+        },
+        "condition": {
+          "type": "string",
+          "enum": ["New with Tags", "Archival Mint", "Gently Worn"],
+          "description": "Garment condition"
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in USD"
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Available sizes (1 to 6 items from XS, S, M, L, XL, One Size)"
+        },
+        "colorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Primary colorway label"
+        },
+        "colorHex": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Hex color swatch"
+        },
+        "fabric": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Fabric composition"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500,
+          "description": "Editorial fit and garment description"
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Available unit count (0 to 100)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "sold"],
+          "description": "Marketplace availability status"
+        },
+        "sellerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of listing owner"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Display name of seller"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "title",
+        "brand",
+        "category",
+        "condition",
+        "price",
+        "sizes",
+        "colorName",
+        "colorHex",
+        "fabric",
+        "description",
+        "stock",
+        "status",
+        "sellerId",
+        "sellerName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "A garment saved to a signed-in user's wardrobe wishlist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID"
+        },
+        "itemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Catalog or listing ID"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Garment title"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Brand or maker"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Outerwear", "Tops", "Trousers", "Knitwear", "Accessories"],
+          "description": "Category"
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in USD"
+        },
+        "colorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Color label"
+        },
+        "colorHex": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Swatch hex"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Relative asset path or empty string for studio card"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "userId",
+        "itemId",
+        "title",
+        "brand",
+        "category",
+        "price",
+        "colorName",
+        "colorHex",
+        "imageUrl",
+        "createdAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer clothing order with delivery and receipt metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Buyer UID"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^LM-[0-9A-Z]+$",
+          "description": "Human-readable order code"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Recipient full name"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "description": "Delivery contact phone"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200,
+          "description": "Street shipping address"
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20,
+          "description": "Postal or ZIP code"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery", "Card on File"],
+          "description": "Selected payment method"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500,
+          "description": "Summary of purchased garments and sizes"
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total garment units"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Subtotal USD"
+        },
+        "shippingFee": {
+          "type": "number",
+          "description": "Shipping USD"
+        },
+        "total": {
+          "type": "number",
+          "description": "Total USD"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled"],
+          "description": "Order fulfillment status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "userId",
+        "orderNumber",
+        "customerName",
+        "phone",
+        "address",
+        "postalCode",
+        "paymentMethod",
+        "itemsSummary",
+        "itemCount",
+        "subtotal",
+        "shippingFee",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderLineItem": {
+      "title": "OrderLineItem",
+      "description": "Individual garment line item inside an order subcollection.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent order ID"
+        },
+        "itemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Garment ID"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Garment title"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Brand name"
+        },
+        "size": {
+          "type": "string",
+          "enum": ["XS", "S", "M", "L", "XL", "One Size"],
+          "description": "Selected size"
+        },
+        "colorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Selected colorway"
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Quantity purchased"
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Unit price USD"
+        }
+      },
+      "required": [
+        "orderId",
+        "itemId",
+        "title",
+        "brand",
+        "size",
+        "colorName",
+        "quantity",
+        "unitPrice"
+      ]
+    }
+  },
+  "firestore": {
+    "/listings/{listingId}": {
+      "schema": {
+        "$ref": "#/entities/Listing"
+      },
+      "description": "Publicly browseable active apparel listings and seller-managed inventory."
+    },
+    "/savedItems/{savedId}": {
+      "schema": {
+        "$ref": "#/entities/SavedItem"
+      },
+      "description": "Per-user saved wardrobe wishlist items."
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Private customer order receipts and delivery details."
+    },
+    "/orders/{orderId}/lineItems/{lineId}": {
+      "schema": {
+        "$ref": "#/entities/OrderLineItem"
+      },
+      "description": "Itemized garment lines belonging to a parent order."
+    }
+  }
+}

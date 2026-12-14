@@ -1,6 +1,8 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Loom & Market",
+  "description": "Curated clothing marketplace for small-batch outerwear, knitwear, raw denim, and independent wardrobe listings.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
